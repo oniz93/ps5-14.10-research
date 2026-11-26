@@ -3,6 +3,19 @@
 Phase-level changes to this page only. The private notebook has its own history and is not
 mirrored.
 
+## 2026-11-26
+
+- Stage 5 spent the period closing directions instead of surveying them: candidate lines were
+  split into single steps and each step measured on its own. Several closed, one closed as a
+  correction to the 18 November reading, and no stage changed state or gained a demonstration
+  on the target.
+- The period's work was bench-side only. The target was free and returned no measurements, so
+  both surviving lines are blocked on a target-side run rather than on a question; the page says
+  so rather than leaving the gap to be inferred.
+- Stage 6 paused with its catalogue as it stood, stage 3 unchanged with its one line still held
+  by an environment constraint, stage 4 still gated behind stage 3. No new content was
+  published, and the public artefact remains none.
+
 ## 2026-11-18
 
 - [`README.md`](README.md) is now the status page: the stage view, what each state means, and a
