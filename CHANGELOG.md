@@ -3,6 +3,27 @@
 Phase-level changes to this page only. The private notebook has its own history and is not
 mirrored.
 
+## 2026-12-10
+
+- The longest-standing assumption in the notebook was replaced by a measurement taken on the
+  target. Where the system's memory sits had been taken as given; every reading that relied on
+  it came back empty, and the assumption is now recorded as wrong by a wide margin. The page
+  says the question closed and that the work computes from the measured figure, and publishes
+  no figure.
+- The second line narrowed from content to reuse: a page can make the system hold a block of a
+  size and content it chooses and keep it alive, which is measured on the target, but the block
+  released earlier is not the block offered again. One shape lands the copy reliably (it rejects
+  its own contents only after copying them) and is the shape being driven now; a placement lever
+  that would have forced the two onto one processor was measured shut, so only volume remains.
+- Five directions closed as negatives in the period, each on its own measurement: a socket
+  option that copies a page buffer in and is then refused, a trace route the target does not
+  implement, a buffer-vector import refused before it copies, and a pair of writers that run only
+  at start-up.
+- The target answered throughout the period, so the surviving lines are target-side results for
+  the first time. No stage changed state, stage 6 paused, stage 3 unchanged with its one line
+  still held by an environment constraint, stage 4 still gated behind stage 3. No new content
+  was published, and the public artefact remains none.
+
 ## 2026-11-26
 
 - Stage 5 spent the period closing directions instead of surveying them: candidate lines were

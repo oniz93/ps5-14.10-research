@@ -6,15 +6,15 @@ the platform starts and how its software is put together.
 **This repository is a status page. It publishes no research content.**
 
 <!-- status:begin -->
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-10
 
 ## Where the work stands
 
 The programme runs from the platform's boot path, through the browser engine, to the
 system software underneath it. Three of its six stages are open at once and none changed
-state this period. The interval was spent on the analysis bench rather than on the target:
-candidate directions were split into single steps and each step measured on its own, which
-turned several of them from open questions into closed ones.
+state this period. The interval was spent with the target answering rather than only the
+bench: one long-standing assumption was replaced by a measurement taken on the target itself,
+and a second line narrowed to a single missing step.
 
 | Stage | Status |
 |---|---|
@@ -25,34 +25,43 @@ turned several of them from open questions into closed ones.
 | 5. System software behaviour | in progress |
 | 6. Component survey (read-only) | in progress |
 
-Where attention is, in the same order: stage 5 carries the bulk of the work and is closing
-directions faster than it opens them, stage 6 is paused with its catalogue as it stood,
-stage 3 is unchanged with one line held by an environment constraint, and stage 4 stays
-shut until stage 3 produces something worth building on.
+Where attention is, in the same order: stage 5 carries the bulk of the work and is the stage
+the target is now answering, stage 6 is paused with its catalogue as it stood, stage 3 is
+unchanged with one line held by an environment constraint, and stage 4 stays shut until
+stage 3 produces something worth building on.
 
-**What moved since 18 November.** The interval subtracted from the list of open questions
-rather than adding to it. Stage 5 took the direction that looked most alive in the last
-update, drove it one step at a time instead of end to end, and closed it: the earlier
-positive reading depended on a step that never completes on the bench, and measured on
-their own every step ends the same way. That corrects the previous update's reading, and it
-is recorded because the previous reading was wrong.
+**What moved since 26 November.** Two questions moved, and both moved the hard way. The
+first was the oldest unexamined assumption in the notebook: where the system's memory
+actually sits. Every earlier measurement had taken that as given, and every one that did
+came back empty, which is what an assumption that is wrong by a wide margin looks like.
+This period it was asked directly, as a bisection run against the target itself, and it
+closed. The layout is now measured at a granularity fine enough to compute with, the work
+that needs an address computes it from the measured figure instead of the assumed one, and
+the old figure is recorded as wrong.
 
-What survives the closure is narrower and more interesting: whether memory released by the
-system still holds what was written to it after the reference is gone. That is the only
-question left in the lane, it is one measurement, and it is blocked rather than answered. A
-second line, run in parallel, no longer stops at an anonymous condition but at one that can
-be named, which is progress in diagnosis and not in capability; it too waits on one
-measurement. Four other directions closed plainly in the same period: an access route
-through a capability field, a group of driver-side branches, and a family of writers, each
-with its measurement in the notebook. The target itself was free the whole time and
-returned no measurements, so every result here is bench-side and each surviving line still
-wants a target-side run.
+The second line moved the other way, from a question about content to a question about
+reuse. A page can now make the system hold a block of memory of a size it chooses, filled
+with bytes it chooses, and keep it alive while it acts; that half is measured on the target,
+not argued from the bench. What does not happen is the hand-back. The block released earlier
+is not the block offered again, and the two orderings tried so far end the same way. One
+shape does land the copy reliably — an import that rejects its own contents, but only after
+copying them — and that is the shape being driven now. The lever that would have forced the
+released block and the new one onto a single processor was measured shut — the target refuses
+the request outright — so the remaining route is volume rather than placement.
 
-At the level this page tracks, five lines of enquiry are open inside stage 5. Every one is
-measured to a position and none is finished; none has been demonstrated on the target. That
-is activity inside an in-progress stage, not a new state for the page. Stage 6 paused this
-period with its catalogue as it stood, stage 3 stayed where it was, and stage 4 remains not
-started.
+Five other directions closed plainly in the same period, each on its own measurement rather
+than on a survey: a socket option that copies a page buffer into the system and is then
+refused, a trace route the target does not implement, a buffer-vector import refused before
+it copies anything, and a pair of writers that turned out to run only at start-up. Every one
+is a negative, and every one removes a family rather than a variant, which is the only kind
+of progress this page can report while the last step stays unmeasured.
+
+The target is no longer the constraint it was. It answered throughout this period, and for
+the first time in this notebook the surviving lines are target-side results rather than
+bench-side ones. Stated plainly: one of the four things this project set out to reach is now
+measured on the target, two sit one step short of it, and the remaining two are untouched and
+depend on the others. No stage changed state, stage 6 paused with its catalogue as it stood,
+stage 3 stayed where it was, and stage 4 remains not started.
 
 ### How to read the states
 
