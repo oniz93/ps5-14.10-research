@@ -3,6 +3,30 @@
 Phase-level changes to this page only. The private notebook has its own history and is not
 mirrored.
 
+## 2026-12-11
+
+- The reading question closed on the target. A page can ask the system for the contents of
+  memory at an address it computes, and the system returns them; the value that came back was
+  independently recognisable as the current session's own start time, matched on a second
+  request, and the page exited normally. The page says the result is measured on the target and
+  publishes no value, address, or route.
+- Two supporting facts are recorded: the layout answer now holds under two independent methods
+  that agree and is re-drawn at every start, and the reading route is narrow — it assembles its
+  address one piece per run because a session does not survive setting every piece at once.
+  Measured, a session survives one to three such events, so the single-run design that assumed
+  four was retired rather than retried.
+- The writing side is unchanged: a page can set the content of one particular system value to a
+  value it chooses, reproduced every start, but not at a position it chooses. The page states the
+  remaining step plainly and does not claim it.
+- Two negatives and one cost are recorded. A consolidated single-run design failed at its own
+  scripting before it reached the target, twice, and both defects are fixed. One attempt lost the
+  session mid-run and the result came only after a fresh start; nothing was inferred from the lost
+  run.
+- No stage changed state. Stage 5 carries the result, stage 6 stays paused with its catalogue as
+  it stood, stage 3 is unchanged with one line still held by an environment constraint, and
+  stage 4 remains gated behind stage 3. No new content was published, and the public artefact
+  remains none.
+
 ## 2026-12-10
 
 - The longest-standing assumption in the notebook was replaced by a measurement taken on the

@@ -1,16 +1,16 @@
 # Status
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-11
 
 Private notebook; this page carries phase-level status only.
 
 ## Where the work stands
 
-The programme runs from the platform's boot path, through the browser engine, to the
-system software underneath it. Three of its six stages are open at once and none changed
-state this period. The interval was spent with the target answering rather than only the
-bench: one long-standing assumption was replaced by a measurement taken on the target itself,
-and a second line narrowed to a single missing step.
+Two of the four things this project set out to reach are now measured on the target.
+The interval closed the reading question: a page can ask the system for the contents of memory
+at an address it computes, and the system returns them, reproducibly, on the target itself.
+The writing side is unchanged and still one step short, and the two remaining questions are
+untouched and depend on both.
 
 | Stage | Status |
 |---|---|
@@ -21,43 +21,42 @@ and a second line narrowed to a single missing step.
 | 5. System software behaviour | in progress |
 | 6. Component survey (read-only) | in progress |
 
-Where attention is, in the same order: stage 5 carries the bulk of the work and is the stage
-the target is now answering, stage 6 is paused with its catalogue as it stood, stage 3 is
+Where attention is, in the same order: stage 5 carries the bulk of the work and has just
+produced the reading result, stage 6 is paused with its catalogue as it stood, stage 3 is
 unchanged with one line held by an environment constraint, and stage 4 stays shut until
 stage 3 produces something worth building on.
 
-**What moved since 26 November.** Two questions moved, and both moved the hard way. The
-first was the oldest unexamined assumption in the notebook: where the system's memory
-actually sits. Every earlier measurement had taken that as given, and every one that did
-came back empty, which is what an assumption that is wrong by a wide margin looks like.
-This period it was asked directly, as a bisection run against the target itself, and it
-closed. The layout is now measured at a granularity fine enough to compute with, the work
-that needs an address computes it from the measured figure instead of the assumed one, and
-the old figure is recorded as wrong.
+**What moved since 10 December.** The reading side closed. A page can now ask the system
+for the contents of memory at an address the page computes, and the system returns them —
+measured on the target, end to end, with the value that came back independently recognisable:
+it was the current session's own start time to the second, it read identically on a second
+request, and the page finished normally instead of faulting. That is the first time this
+notebook has recovered content rather than a yes-or-no about whether something is there, and
+it is the second of the four things the project set out to reach.
 
-The second line moved the other way, from a question about content to a question about
-reuse. A page can now make the system hold a block of memory of a size it chooses, filled
-with bytes it chooses, and keep it alive while it acts; that half is measured on the target,
-not argued from the bench. What does not happen is the hand-back. The block released earlier
-is not the block offered again, and the two orderings tried so far end the same way. One
-shape does land the copy reliably — an import that rejects its own contents, but only after
-copying them — and that is the shape being driven now. The lever that would have forced the
-released block and the new one onto a single processor was measured shut — the target refuses
-the request outright — so the remaining route is volume rather than placement.
+Two supporting facts came with it. The layout question is now answered twice over by
+independent methods that agree, and the figure changes at every start, which is the mechanism
+behaving as designed and the reason the work recomputes rather than remembers. And the reading
+route is narrow: the address is assembled one piece per run across several separate runs,
+because a session does not survive a single run that tries to set every piece at once. Measured,
+it survives one to three such events; the design that assumed all of them could be had in one
+run was retired, and the split design is what produced the result.
 
-Five other directions closed plainly in the same period, each on its own measurement rather
-than on a survey: a socket option that copies a page buffer into the system and is then
-refused, a trace route the target does not implement, a buffer-vector import refused before
-it copies anything, and a pair of writers that turned out to run only at start-up. Every one
-is a negative, and every one removes a family rather than a variant, which is the only kind
-of progress this page can report while the last step stays unmeasured.
+The change side did not move. A page can still set the content of one particular system value
+to a value it chooses, reproduced on every start, but not at a position it chooses. That is the
+same one step short it was before, and the reading result does not supply it: reading from a
+position and writing to one are different capabilities, and only the first is now measured.
 
-The target is no longer the constraint it was. It answered throughout this period, and for
-the first time in this notebook the surviving lines are target-side results rather than
-bench-side ones. Stated plainly: one of the four things this project set out to reach is now
-measured on the target, two sit one step short of it, and the remaining two are untouched and
-depend on the others. No stage changed state, stage 6 paused with its catalogue as it stood,
-stage 3 stayed where it was, and stage 4 remains not started.
+Two negatives and one cost. A consolidated single-run design failed at its own scripting before
+it reached the target, twice in the period, and both defects are now fixed; the four-in-one-run
+shape it replaced was measured impossible on this session and has been dropped rather than
+retried. Separately, one attempt lost the session mid-run: the target stopped answering and
+stayed dark, and the result was obtained only after a fresh start. Nothing was inferred from the
+lost run, which is why the successful one carried its own controls and was repeated.
+
+States are unchanged. Stage 5 carries this and is where the target is answering; stage 6 stays
+paused with its catalogue as it stood; stage 3 is unchanged with one line still held by an
+environment constraint; stage 4 remains not started, gated behind stage 3.
 
 ### How to read the states
 
